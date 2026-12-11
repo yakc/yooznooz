@@ -34,7 +34,7 @@ const contentTypeParse = (line: string, transferEncoding: string): ContentType |
   const boundary = parts.slice(1).map((p) => {
     const parts = p.split("=").map((p) => p.trim());
     if (parts[0] === "boundary") {
-      return unquoteString(parts[1]);
+      return unquoteString(parts.slice(1).join("="));
     }
   }).filter(identity)[0];
   const charset = parts.slice(1).map((p) => {
